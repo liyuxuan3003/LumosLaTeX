@@ -320,3 +320,12 @@
 - review发现README目录树未列`Section01.tex`，已补上；`master`编译通过（4页）。提交`4099a97`。
 - `master`→`github`用`merge --no-ff --no-commit master`（`d20304d`），打tag`v2.0.1`，推Lithium与GitHub。
 - 公开发布路径验证：从GitHub拉`github`分支（`--recurse-submodules`）后`make -j`通过（4页，453.54x255.12pt）。
+
+## 2026.09.18 22:48
+
+拉取并合入`Class/VSPBeamer`在GitHub上的新特性分支`feature/add-parskip`并发布。
+
+- 该分支（`14cc252`）在`vsp-beamer-theme.sty`中加入`\setlength{\parskip}{6pt}`与`\setlength{\parindent}{0pt}`，并在README主要特点补一条。
+- 建立本地`feature/add-parskip`并`merge --no-ff`入`dev`（`8de3e37`），编译验证段间距生效。
+- `dev`→`master`直接快进（Class约定），打tag`v2.1`，推Lithium与GitHub；`feature/add-parskip`也补推到Lithium，实现全平台同步。
+- 未动`VSPBeamerTemplate`：它仍钉在`vsp-beamer v2.0`（`d3b9d4a`），未包含新段间距。待确认是否跟进发布。
