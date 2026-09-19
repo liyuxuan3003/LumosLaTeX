@@ -419,3 +419,8 @@
 - 审计结果：5个模板全部指向Lithium；例外为`VSPBeamerTemplate`与`CheatsheetCarbonTemplate`（各自**全部**子模块指向GitHub，系此前在`github`分支上执行过`git submodule sync`所致，当时按该分支`.gitmodules`把GitHub URL写进了子模块配置）。
 - 修复：两仓在`dev`分支上重跑`git submodule sync`，全部改回Lithium；复核7个模板共30个子模块，非Lithium数为0，工作区无变更（仅本地子模块配置，无需提交）。
 - 教训：今后在`github`分支上不要运行`git submodule sync`，该分支的`.gitmodules`仅供公开克隆使用。
+
+### 子模块HEAD状态审计与统一
+
+- 审计：其余6个模板全部子模块均为分离HEAD（标准状态，`git submodule update`与公开克隆均如此）；例外为`VSPBeamerTemplate`的`makefile-latex`与`minimus`处于分支`dev`（系`git submodule add -b dev`初始clone遗留）。
+- 修复：两者`checkout --detach`到同一提交（`f39b32e`/`27fdcf4`），gitlink无变化，无需提交。复核7模板30个子模块全部为分离HEAD。
