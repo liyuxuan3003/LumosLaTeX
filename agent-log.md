@@ -410,3 +410,12 @@
 - 未发布：Class与Template的`master`/`github`/tag均未动（用户指示暂不发布）。
 - 第9条（示例改`lstlisting`）按用户指示不做。
 - 注意：若需要页码，可用`\VSPsetupfootline`右格手写`\insertframenumber/\inserttotalframenumber`。
+
+## 2026.09.19 14:17
+
+### 子模块remote审计与修复（用户指出）
+
+- 原则确认：仓库内子模块的实际`origin`应统一指向Lithium；`.gitmodules`随分支不同只影响新克隆与`submodule sync`。
+- 审计结果：5个模板全部指向Lithium；例外为`VSPBeamerTemplate`与`CheatsheetCarbonTemplate`（各自**全部**子模块指向GitHub，系此前在`github`分支上执行过`git submodule sync`所致，当时按该分支`.gitmodules`把GitHub URL写进了子模块配置）。
+- 修复：两仓在`dev`分支上重跑`git submodule sync`，全部改回Lithium；复核7个模板共30个子模块，非Lithium数为0，工作区无变更（仅本地子模块配置，无需提交）。
+- 教训：今后在`github`分支上不要运行`git submodule sync`，该分支的`.gitmodules`仅供公开克隆使用。
