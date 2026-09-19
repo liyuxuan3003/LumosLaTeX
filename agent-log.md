@@ -424,3 +424,12 @@
 
 - 审计：其余6个模板全部子模块均为分离HEAD（标准状态，`git submodule update`与公开克隆均如此）；例外为`VSPBeamerTemplate`的`makefile-latex`与`minimus`处于分支`dev`（系`git submodule add -b dev`初始clone遗留）。
 - 修复：两者`checkout --detach`到同一提交（`f39b32e`/`27fdcf4`），gitlink无变化，无需提交。复核7模板30个子模块全部为分离HEAD。
+
+## 2026.09.19 14:39
+
+### 页尾默认内容恢复（用户需求：非shtu恢复左短标题/节名、右页码）
+
+- 需求：在现有三格框架内，未调用`\VSPsetupfootline`时非shtu页尾自动为左“短标题/节名”、右页码框（页码框同步shtu的`dp=0.20cm`抬高设计）；调用后三格完全由参数决定，传空即清空。
+- 实现（`Class/VSPBeamer`，`dev`=`59cfa5f`）：新增`\ifvsp@footauto`（默认true）；`\vsp@footleft@auto`=短标题+青色`/`+节名，`\vsp@footright@auto`=页码框（同shtu样式）；非shtu三格中左/右格在auto时渲染自动内容，右格`dp`改`0.20cm`；`\VSPsetupfootline`置false并覆盖三格。尾页保持上游语义（只显示用户设置的格子）。README同步。
+- 踩坑：首次把`\newif`/自动宏定义放在文件末尾，而footline模板在前，导致加载期执行到未定义宏（`Undefined control sequence`链式报错）。已把全部footline相关定义移到模板之前（`\newif`入顶部区块）。注：该提交对已推送的`9966136`做了amend并force推`origin/dev`（仅Lithium，开发期）。
+- 验证：默认态左38%有墨（短标题/节名）、中0、右38%有墨（页码框）；`\VSPsetupfootline{CS100 Lec13}{2026}{Yuxuan Li}`后三格全显。Template`dev`（`beac665`→新提交）更新子模块，30页全部内容页页尾有墨，编译干净。
