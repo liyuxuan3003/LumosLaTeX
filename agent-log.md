@@ -329,3 +329,34 @@
 - 建立本地`feature/add-parskip`并`merge --no-ff`入`dev`（`8de3e37`），编译验证段间距生效。
 - `dev`→`master`直接快进（Class约定），打tag`v2.1`，推Lithium与GitHub；`feature/add-parskip`也补推到Lithium，实现全平台同步。
 - 未动`VSPBeamerTemplate`：它仍钉在`vsp-beamer v2.0`（`d3b9d4a`），未包含新段间距。待确认是否跟进发布。
+
+## 2026.09.19 13:58
+
+调研`Reference/vsp-beamer`，盘点上游新改进（需求已提交`aceb0c1`）。
+
+### 基线
+
+- 我们迁移自上游`e7bf4e5`（v0.2.0后删中性report主题），当时`beamerthemeVSP.sty`与我方`vsp-beamer-theme.sty`仅差自加的`parskip`。
+- `e7bf4e5`之后上游6个提交：2个为GitLab CI（排除），有效为`828f9a7`、`2ac7093`、`5820e7e`三个，全部只改`themes/beamerthemeVSP.sty`；素材、入口sty、选项机制均无变化。
+
+### 待迁移清单（上游改进，净diff已核对无遗漏）
+
+1. 章节页标题字号`\vspsectionfont`：`22.68/27.22`→`35.43/42.52`（对齐Marp 100px/4rem）。`828f9a7`
+2. 新增`\vsp@displaywrap`：`\hyphenchar\font=-1 \frenchspacing\xeCJKsetup{CJKglue={\hskip 0pt}}`，章节页长标题只在空格/CJK边界换行、不断词、不拉伸字距；`\usebeamerfont`移到node的`font=`选项。`828f9a7`
+3. 强调语义（最终态）：无`\VSPstrong`，改为`\let\vsp@textbf\textbf`+`\renewcommand{\textbf}[1]{{\color{VSPAccent}\vsp@textbf{#1}}}`，`\textbf`全局主题色加粗，`\alert`仅变色。`828f9a7`+`2ac7093`
+4. `lstdefinestyle{vsp}`的`rulecolor`：`VSPTeal`→`VSPPrimary!45!white`。`828f9a7`
+5. shtu的footline深度`dp`：`0.10cm`→`0.20cm`，居中页码框不再贴底出界。`2ac7093`
+6. 新增`\VSPsetupfootline{left}{middle}{right}`（默认三格全空），配套`\vsp@footleft/mid/right`。`5820e7e`
+7. 非shtu的footline重构：从“左短标题/节名+右页码框”改为左38%/中24%/右38%三格文字；⚠️页码框与自动短标题/节名被移除。`5820e7e`
+8. 尾页（shtu与非shtu）底部均展示三格信息。`5820e7e`
+9. 模板用法：示例代码块`verbatim`→`lstlisting`（仅上游templates层面，对我方仅影响dev示例两个代码帧）。
+
+### 附带结论：listings混合态
+
+- 我方模板同时加载主题（`\lstset{style=vsp}`）与`minimus-code`（后加载、全局`\lstset`覆盖`basicstyle/keywordstyle/commentstyle/stringstyle/columns/numberstyle`），裸`lstlisting`与`Code`环境呈“vsp底+Minimus覆盖”混合态；实测A/B对比确认字号与配色均被覆盖。样式名无冲突（`vsp` vs `bash/c/.../plain`）。
+- **决策：接受混合方案**（用户确认OK）。上游第4条`rulecolor`不受影响仍会生效。
+
+### 待定项
+
+- 第3（重定义`\textbf`）、第6/7/8（三格页尾及其副作用）、第9（示例改`lstlisting`）尚未拍板；其余1、2、4、5建议采纳。
+- 移植时需保留我方自有的`parskip`改动。
