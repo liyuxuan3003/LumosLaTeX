@@ -388,3 +388,25 @@
 ### 待定项更新
 
 - 仅剩第9条：上游模板示例`verbatim`→`lstlisting`（只影响我方Template的dev示例两个代码帧；因listings混合态已接受，`lstlisting`会得到vsp底+Minimus覆盖的带框带背景色代码块，观感优于verbatim）。
+
+## 2026.09.19 14:14
+
+### 移植执行（用户指示：第9条不做；暂不发布版本）
+
+**Class（`dev`，`c336d88`，已推Lithium）**
+
+对`vsp-beamer-theme.sty`应用：第1条章节字号`35.43/42.52`；第2条`\vsp@displaywrap`与`font=`改造（章节页与`\VSPsectionframe`共5处node）；第3条替代方案`\setbeamerfont{alerted text}{series=\bfseries}`；第4条`rulecolor=VSPPrimary!45!white`；第5条shtu页尾`dp=0.20cm`；第6/7/8条`\VSPsetupfootline`三格页尾重构、尾页三格。保留我方`parskip`。README同步：`\VSPsetupfootline`入信息设置命令表，主要特点补一条。
+
+与上游最终版逐行diff核对：仅差我方`parskip`块与`\alert`加粗替代（即第3条差异），其余完全一致。
+
+**Template（`dev`，`beac665`，已推Lithium）**
+
+子模块`vsp-beamer`更新至`c336d88`（子模块origin当时指向GitHub，按开发期约定改从Lithium的URL直接`fetch`后checkout）。`make -j`编译通过，30页。
+
+程序化验证：全部白底内容页页尾着墨量为0（三格默认空、页码框/短标题已移除）✓；章节页标题字形高≈27px@60dpi（对应35.43pt，旧版应为≈19px）✓。
+
+### 未做
+
+- 未发布：Class与Template的`master`/`github`/tag均未动（用户指示暂不发布）。
+- 第9条（示例改`lstlisting`）按用户指示不做。
+- 注意：若需要页码，可用`\VSPsetupfootline`右格手写`\insertframenumber/\inserttotalframenumber`。
