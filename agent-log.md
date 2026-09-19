@@ -433,3 +433,11 @@
 - 实现（`Class/VSPBeamer`，`dev`=`59cfa5f`）：新增`\ifvsp@footauto`（默认true）；`\vsp@footleft@auto`=短标题+青色`/`+节名，`\vsp@footright@auto`=页码框（同shtu样式）；非shtu三格中左/右格在auto时渲染自动内容，右格`dp`改`0.20cm`；`\VSPsetupfootline`置false并覆盖三格。尾页保持上游语义（只显示用户设置的格子）。README同步。
 - 踩坑：首次把`\newif`/自动宏定义放在文件末尾，而footline模板在前，导致加载期执行到未定义宏（`Undefined control sequence`链式报错）。已把全部footline相关定义移到模板之前（`\newif`入顶部区块）。注：该提交对已推送的`9966136`做了amend并force推`origin/dev`（仅Lithium，开发期）。
 - 验证：默认态左38%有墨（短标题/节名）、中0、右38%有墨（页码框）；`\VSPsetupfootline{CS100 Lec13}{2026}{Yuxuan Li}`后三格全显。Template`dev`（`beac665`→新提交）更新子模块，30页全部内容页页尾有墨，编译干净。
+
+## 2026.09.19 14:47
+
+### 撤销页尾自动默认内容（用户最终决定）
+
+- 用户先提出“非shtu默认与shtu对齐，仅中格默认填页码”，随即改主意：**移除全部自动默认，非shtu默认三格全空**（回到上游`5820e7e`语义）。中间方案未实施。
+- 执行：`git revert`前一提交，Class`dev`=`3251970`（文件字节级回到`c336d88`移植态）；推Lithium。Template`dev`=`868656c`更新子模块，推Lithium，重编30页。
+- 验证：23个白底内容页中仅3页底部有墨且均为正文/封面/奶龙背景图（`p-01`演讲者块、`p-12`正文压底、`p-17`奶龙章节页背景），非页尾——三格默认为空确认。README随revert回到“默认为空”描述。
