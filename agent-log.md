@@ -468,3 +468,12 @@
 - 推送Lithium与GitHub（dev/master/github/v2.1）。
 - 公开路径验证：GitHub拉`github`分支`--recurse-submodules`→四子模块全GitHub源（`vsp-beamer v2.2`、`minimus v2.1.2`、`standalone-silicon v2.1`、`makefile-latex v2.3.1`），`make -j`通过（4页骨架）。
 
+## 2026.10.03 15:02
+
+### 其余两模板子模块改名风格A并发布
+
+- `CheatsheetCarbonTemplate`（发布`v1.2.2`）：5节改名`CheatsheetCarbon/xxx`→`CheatsheetCarbon`/`Minimus`/`StandaloneSilicon`/`MakefileLaTeX`/`PyJool`；dev提交`6a76af1`，master合并`a5f85fd`，github合并`8ebd099`（本次自动合并且5节URL全为GitHub源，无需手改）；二源已推。
+- `SI200MiniReviewTemplate`（发布`v2.1.2`）：3节改名`si200-mini-review`/`minimus`/`makefile-latex`→`SI200MiniReview`/`Minimus`/`MakefileLaTeX`；dev提交`09e8bf5`，master合并`2592bf5`，github合并`e3aa92e`（URL全GitHub源）；二源已推。
+- 流程与VSP一致：`deinit -f .`→搬`.git/modules`→`git config -f .gitmodules --rename-section`→`update --init`；两仓共8个子模块SHA逐一未变。
+- 终态复核：7模板全部子模块name均为风格A（仓库CamelCase名），无路径风格/短kebab风格残留。
+
