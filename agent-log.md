@@ -449,3 +449,22 @@
 - 提交用户README修改（`f8c9e38`）：`\VSPsetupfootline`描述简化为“默认为空，仅适用于非shtu主题”。（备注：严格说三格在尾页对两种变体都会展示，此描述略有简化，已向用户提示。）
 - `master`快进至`dev`（Class约定），打tag`v2.2`（自v2.1起含：上游移植的章节页大标题与换行策略、`\alert`主题色加粗、三格页尾、代码框线配色、shtu页码框抬高，及README更新；期间自动默认内容实验已revert）。`dev`=`master`=`f8c9e38`，推Lithium与GitHub二源。
 - `VSPBeamerTemplate`未动：其`dev`仍钉`3251970`（=v2.2内容，待发布时gitlink将指向`f8c9e38`需再拉一次）。
+
+## 2026.10.03 14:58
+
+### VSPBeamerTemplate：补充standalone-silicon、子模块改名风格A、发布v2.1
+
+**dev（三笔提交，已推Lithium）**
+
+- `6916089`：`vsp-beamer`子模块钉到`f8c9e38`（=v2.2）。
+- `9e8ae8c`：子模块改名风格A（`VSPBeamer/xxx`→`VSPBeamer`/`MakefileLaTeX`/`Minimus`），流程：`deinit -f .`→擑移`.git/modules`→`git config -f .gitmodules --rename-section`×3→`update --init`；三个SHA逐一未变。
+- `d2c927c`：新增`StandaloneSilicon`子模块（`--name StandaloneSilicon -b dev`，v2.1）；Makefile加`DEPS_FIGS_TEX:=${STYS_MINIMUS} ${CLSS_STANDALONE_SILICON}`；主文件graphicspath加`{build}`并新增“Standalone Figure”帧；新增`TextA.fig.tex`（仿BeamerBismuth）；README树加`standalone-silicon/`与`TextA.fig.tex`、子模块表加行。
+- 验证：`TextA.fig.pdf`生成，主文档31页，第28页确认渲染出图。
+
+**发布v2.1**
+
+- `master`：`merge --no-ff --no-commit dev`，三处冲突按约定解歧：`.gitmodules`（风格A+StandaloneSilicon+`branch=master`）、`VSPBeamer.tex`（保留master骨架，仅graphicspath加`{build}`）、`README`（master树+新增行）；移除dev专有的`TextA.fig.tex`与`code/`（`code/example.py`因master侧已删自动保持删除）。master编译4页。提交`790903b`，tag`v2.1`。
+- `github`：`merge --no-ff --no-commit master`自动合并，但新增的StandaloneSilicon节URL漏改（仍为Lithium），手工改为GitHub源后提交`0d6f483`。（教训：github分支合并后必查新增子模块节的URL。）
+- 推送Lithium与GitHub（dev/master/github/v2.1）。
+- 公开路径验证：GitHub拉`github`分支`--recurse-submodules`→四子模块全GitHub源（`vsp-beamer v2.2`、`minimus v2.1.2`、`standalone-silicon v2.1`、`makefile-latex v2.3.1`），`make -j`通过（4页骨架）。
+
