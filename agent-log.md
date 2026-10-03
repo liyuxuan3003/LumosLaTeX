@@ -477,3 +477,16 @@
 - 流程与VSP一致：`deinit -f .`→搬`.git/modules`→`git config -f .gitmodules --rename-section`→`update --init`；两仓共8个子模块SHA逐一未变。
 - 终态复核：7模板全部子模块name均为风格A（仓库CamelCase名），无路径风格/短kebab风格残留。
 
+## 2026.10.03 16:07
+
+### 下游派生工程子模块改名（7个，用户授权写操作）
+
+- 先只读排查`/home/workspace/{Learning,Teaching,Course}`：41个带子模块的git工程中，name带问题的共7个（VSP模板派生3个、SI200模板派生4个，Cheatsheet模板零派生），其余均为风格A。
+- 执行改名（同套流程：`deinit`→搬`.git/modules`→`rename-section`→`update --init`），逐项目SHA前后一致✓：
+  - `CS100Linux`（3节）→合并master，tag`v1.4`，推`origin`+`genesis`（vsplab GitLab）双源；
+  - `EE291FLinux`（3节）→合并master，tag`v1.1`，推`origin`；
+  - `EE291FTool`（4节，含自加的`EE291FTool/standalone-silicon`→`StandaloneSilicon`）→合并master（顺带带入dev领先的14个工作提交），不打tag，推`origin`；
+  - `MiniReview1-4`（各3节）→各自合并master并挂`v1.1`，子模块不升级（仍钉minimus v1.7.2/makefile-latex v1.4.1），推`origin`；
+- 全部项目已回到`dev`分支；远端同步抽查一致（local=origin）。
+- 注：这些项目remote指向各自Lithium工程仓（非模板仓），改名对其他克隆的影响为“拉取后需`submodule update --init`重新注册”，fresh clone无感。
+
