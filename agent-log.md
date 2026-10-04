@@ -490,3 +490,12 @@
 - 全部项目已回到`dev`分支；远端同步抽查一致（local=origin）。
 - 注：这些项目remote指向各自Lithium工程仓（非模板仓），改名对其他克隆的影响为“拉取后需`submodule update --init`重新注册”，fresh clone无感。
 
+## 2026.10.04 22:46
+
+### Minimus合并tcl/make样式并发布v2.2
+
+- GitHub上的两个特性分支为叠加关系：`feature/code-tcl`（`409b676`，新增`lstdefinestyle{tcl}`）→`feature/code-make`（`f1b553f`，其上新增`lstdefinestyle{make}`，`language=[gnu]make`）；两者均同步更新`minimus-code.md`样式表。
+- 依序`merge --no-ff`入`dev`：`96fc578`（tcl）→`9623142`（make）。
+- 验证：最小文档编译`style=tcl`与`style=make`的`lstlisting`均通过（首测报错系测试文件缺`xcolor`，非分支问题）。
+- 发布：`master`快进至`9623142`，tag`v2.2`（新增两个代码样式，minor）。推Lithium与GitHub；两个特性分支也已补推到Lithium，实现全平台分支一致。
+
