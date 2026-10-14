@@ -566,3 +566,29 @@
 
 **公开发布路径验证**：从GitHub拉`github`分支`--recurse-submodules`→四子模块全GitHub源（`vsp-beamer v2.3`、`minimus v2.1.2`、`standalone-silicon v2.1`、`makefile-latex v2.3.1`）；骨架编译4页；在克隆目录内编`shtu`变体**249KB、0错**（旧8K版约1.19MB）。
 
+## 2026.10.14 22:12
+
+### 课件项目统一更新vsp-beamer：第一阶段（仅dev更新+编译验证，未合并/未推送）
+
+**涉及8个项目**（CS100：`CS100Git`/`CS100Linux`；EE291F：`EE291FCadenceGenus`/`EE291FLinux`/`EE291FManagement`/`EE291FTech`/`EE291FTiming`/`EE291FTool`）。共同特征：均`dev`+`master`两分支、**双远程**（`origin`=Lithium `Teaching/...`，`genesis`=vsplab GitLab）、`.gitmodules`子模块URL指向**GitHub**且`branch=master`、全部用`shtu`变体、**无文稿直接引用主题素材**。
+
+**逐项目dev提交**：各`git submodule update --remote <名>/vsp-beamer`（GitHub→Class master=751944e=v2.3）后提交“更新vsp-beamer至v2.3（资产矢量化）”：
+`CS100Git`=`83d0914`、`CS100Linux`=`fc35f41`、`CadenceGenus`=`7af665b`、`EE291FLinux`=`f554444`、`Management`=`a9e75f5`、`Tech`=`567be4f`、`Timing`=`3e424ed`、`Tool`=`1f05f75`。
+
+**前后对比（旧v2.2→新v2.3，均同一主文档）**：
+
+| 项目 | 页数 | 体积 |
+|---|---|---|
+| CS100Git | 50→50 | 1582KB→**603KB** |
+| CS100Linux | 101→101 | 4273KB→**3295KB** |
+| EE291FCadenceGenus | 50→50 | 1443KB→**464KB** |
+| EE291FLinux | 52→52 | 1663KB→**685KB** |
+| EE291FManagement | 56→56 | 1522KB→**544KB** |
+| EE291FTech | 52→52 | 1547KB→**568KB** |
+| EE291FTiming | 24→24 | 1361KB→**382KB** |
+| EE291FTool | 13→13 | 1364KB→**385KB** |
+
+- **页数全部一致**→内容零变化；体积降幅43%~73%；编译均零错误（6~8s）。
+- 修正计划中的一步：原计划“EE291FLinux先ff dev到master”**不再必要且不应做**（dev是源头分支，不应吸收master的合并提交；`dev..master=1`只是上一轮release的合并提交，属正常）。
+- 8个项目工作区均干净，子模块均分离HEAD于`751944e`(v2.3)，dev提交**尚未推送**。
+
