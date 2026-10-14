@@ -541,3 +541,9 @@
 - 发现：**`section title`去粗体在我方环境为“零可见差异”**（新旧第2页栅格逐像素相同，第2页均使用`NotoSansCJKjp-Black`）——已按上游状态保留，但需知无观感变化。
 - 待确认项：主题`\ProvidesPackage`仍为上游旧版字符串`v0.2.0`（上游已至v0.2.5；Lumos其他类如`beamer-bismuth.cls`不带版本字符串）。
 
+### 用户裁定（21:48）
+
+- `section title`按**原样移植**保留（即与上游现状一致：无`series`键）；不需额外去处理。
+- 主题`\ProvidesPackage`的版本号**跟着上游走**：已改为`[2026/10/14 v0.2.5 VSP Beamer theme]`（子模块提交`0a19f56`），即今后该字符串随上游发布版本同步，与我方仓库tag（v2.x）解耦。
+- Template `dev` pin更新至`0a19f56`（提交`6b92b08`，已推Lithium）；重编31页无错。
+
