@@ -547,3 +547,22 @@
 - 主题`\ProvidesPackage`的版本号**跟着上游走**：已改为`[2026/10/14 v0.2.5 VSP Beamer theme]`（子模块提交`0a19f56`），即今后该字符串随上游发布版本同步，与我方仓库tag（v2.x）解耦。
 - Template `dev` pin更新至`0a19f56`（提交`6b92b08`，已推Lithium）；重编31页无错。
 
+## 2026.10.14 21:51
+
+### 矢量化特性合并与发布（Class v2.3 / Template v2.1.1）
+
+**Class VSPBeamer v2.3**
+
+- `feature/logo-png2pdf`（`0a19f56`）推Lithium，在`Class/VSPBeamer`以`merge --no-ff`入`dev`=`751944e`；`master`快进至同commit；tag`v2.3`。
+- 验证：在Class目录分别编译`shtu`（245KB）与`nailong`（1.42MB）均零错（nailong用到1.3MB矢量背景）。
+- 推Lithium与GitHub的`dev`/`master`/`v2.3`；特性分支也补推到GitHub（与Minimus特性分支处理一致）。
+
+**Template VSPBeamerTemplate v2.1.1**
+
+- `dev`：子模块pin→`751944e`（提交`328e604`），31页无错；
+- `master`：`merge --no-ff --no-commit dev`，唯一冲突为`VSPBeamer.tex`，取master干净骨架；`code/`与`TextA.fig.tex`因master侧已删而自动保持删除；README树保留master版（无`code/`、含`standalone-silicon/`与`TextA.fig.tex`）；`.gitmodules`自动保留`branch=master`。提交`7f7a93d`，tag`v2.1.1`，编译4页。
+- `github`：合并master自动进行（仅gitlink），4节URL全GitHub源，提交`819cadb`。
+- 推Lithium与GitHub的`dev`/`master`/`github`/`v2.1.1`。
+
+**公开发布路径验证**：从GitHub拉`github`分支`--recurse-submodules`→四子模块全GitHub源（`vsp-beamer v2.3`、`minimus v2.1.2`、`standalone-silicon v2.1`、`makefile-latex v2.3.1`）；骨架编译4页；在克隆目录内编`shtu`变体**249KB、0错**（旧8K版约1.19MB）。
+
