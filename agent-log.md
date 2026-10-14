@@ -592,3 +592,27 @@
 - 修正计划中的一步：原计划“EE291FLinux先ff dev到master”**不再必要且不应做**（dev是源头分支，不应吸收master的合并提交；`dev..master=1`只是上一轮release的合并提交，属正常）。
 - 8个项目工作区均干净，子模块均分离HEAD于`751944e`(v2.3)，dev提交**尚未推送**。
 
+## 2026.10.14 22:19
+
+### 课件项目统一更新vsp-beamer：第二阶段（打tag/合并/双远程推送，已完成）
+
+按用户给定序列执行（不`--no-ff`）：`git tag <新tag> && git checkout master && git merge dev && git push --all && git push --all genesis && git push --tag && git push --tag genesis && git checkout dev`。
+
+（用户所写`v1.1`按**占位**理解：7个项目已存在`v1.1`，故用各自tag线的下一版本。）
+
+| 项目 | 新tag | merge | dev/master/tag |
+|---|---|---|---|
+| CS100Git | `v1.2` | Fast-forward | 均`83d0914` |
+| CS100Linux | `v1.6` | Fast-forward | 均`fc35f41` |
+| EE291FCadenceGenus | `v1.2` | Fast-forward | 均`7af665b` |
+| EE291FLinux | `v1.2` | **合并提交** | dev=tag=`f554444`，master=`2380f51` |
+| EE291FManagement | `v1.4` | Fast-forward | 均`a9e75f5` |
+| EE291FTech | `v1.3` | Fast-forward | 均`567be4f` |
+| EE291FTiming | `v1.1` | Fast-forward | 均`3e424ed` |
+| EE291FTool | `v1.3` | Fast-forward | 均`1f05f75` |
+
+- `EE291FLinux`因master上存有上轮的合并提交而无法ff，产生合并提交（符合“不需要--no-ff”的说法）；tag在dev提交上（master=合并提交）。
+- 推送：均`push --all`+`push --tag`到`origin`(Lithium)与`genesis`(vsplab GitLab)双远程。
+- **异常与处理**：`EE291FTiming`在推送后复核发现其**Lithium**端`dev`回退为父提交`8e4c4e0`、`master`为`0acd3ab`、且tag缺失（而GitLab端已是新提交）——推测为Lithium↔GitLab间的镜像/同步任务与我方推送略有交错。已重新`push origin dev master v1.1`并做20秒延迟复核，保持稳定；疑似外部同步机制，已向用户提示。
+- **最终复核**：8个项目×（`dev`/`master`/tag）× 双远程，全部一致，异常0。
+
