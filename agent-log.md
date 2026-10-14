@@ -499,3 +499,27 @@
 - 验证：最小文档编译`style=tcl`与`style=make`的`lstlisting`均通过（首测报错系测试文件缺`xcolor`，非分支问题）。
 - 发布：`master`快进至`9623142`，tag`v2.2`（新增两个代码样式，minor）。推Lithium与GitHub；两个特性分支也已补推到Lithium，实现全平台分支一致。
 
+## 2026.10.14 21:18
+
+### 分析Reference/vsp-beamer上游更新（矢量化为主，v0.2.1~v0.2.5，共15个提交）
+
+拉取上游`main`至`Reference/vsp-beamer`（只fetch未切工作树，分析走`git show/ls-tree/diff origin/main`）。我们已迁移到`5820e7e`，新增段为`5820e7e..origin/main`。
+
+**核心：素材PNG→矢量PDF（性能）**
+
+- 8K（7680x4320）`shanghaitech-master.png`→`shanghaitech-master.pdf`（1.9MB→180KB）；官方称**逐页渲染1.41s→0.07s（约20x），`tutorial-red-shtu`体积1.75MB→0.76MB**。
+- 校徽：删`ShanghaiTech_Logo_RGB.png`/`_RGBA.png`，新增红/白矢量`ShanghaiTech_Logo.pdf`/`ShanghaiTech_Logo_White.pdf`（约20KB）；校名：删`ShanghaiTech_Name_RGBA.png`，新增`ShanghaiTech_Name.pdf`/`_White.pdf`（修复shtu标题页红底红字标不可见）；奶龙背景：`nailong-bg.png`→`nailong-bg.pdf`（279KB→1.3MB，矢量体积变大但渲染快）；另加源文件`shanghaitech-official.svg`。保留PNG：`nailong-wave.png`、`nailong-hug.png`、`vortex-figure-18.png`、8K PNG本体（作描摹母版，代码已不再引用）。
+- 迭代脉络：vtracer描摹→修alpha蒙版反相→改用Illustrator导出的官方矢量校徽→校名组合图矢量化→用官方校徽重合成背景并对齐8K母版。
+
+**主题`beamerthemeVSP.sty`（+116行）**
+
+- 素材引用改PDF（5处）；`\RequirePackage{tabularray}`、`xurl`新增（实际使用在practice，非主题）。
+- `section title`去粗体（对齐Marp section.trans）。
+- **`\alert`主题色加粗（`\setbeamerfont{alerted text}{series=\bfseries}`）与`\parskip 6pt`/`\parindent 0pt`——与我方已做的决策完全一致**，上游已收敛到同一方案。
+- 新增“minimus-code layer”：无条件`\lstset`（复刻minimus-code的键）+`bash/c/cpp/python/latex/plain`样式；并在`\AtBeginDocument`用`\@ifundefined`延迟定义`\code`/`Code`/`Figure`/`Table`作为minimus兼容件（真minimus已加载时跳过）。
+- 6个入口sty仅版本号→v0.2.5。
+
+**其余**：模板`.54\textheight`→`.50\textheight`（图高微调），引用`ShanghaiTech_Logo.pdf`；Makefile把`.pdf`纳入素材依赖；practice/skills/GitLab CI/版本同步等（我方不迁）。上游`scripts/vsp-beamer:165`仍残留`ShanghaiTech_Logo_RGBA.png`/`nailong-bg.png`（其自身小残留）。
+
+**对我方影响**：Class缺6个新PDF+svg，主题需同步5处引用与3项主题改动（去粗体/兼容层）；VSPBeamerTemplate的dev示例4处`ShanghaiTech_Logo_RGB.png`需改`ShanghaiTech_Logo.pdf`；我方同样带8K PNG背景（同一性能隐患）。待用户决定移植范围。
+
