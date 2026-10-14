@@ -523,3 +523,21 @@
 
 **对我方影响**：Class缺6个新PDF+svg，主题需同步5处引用与3项主题改动（去粗体/兼容层）；VSPBeamerTemplate的dev示例4处`ShanghaiTech_Logo_RGB.png`需改`ShanghaiTech_Logo.pdf`；我方同样带8K PNG背景（同一性能隐患）。待用户决定移植范围。
 
+## 2026.10.14 21:31
+
+### 矢量化移植：特性分支feature/logo-png2pdf（用户决策：删8K PNG；仅迁影响渲染结果的，跳过tabularray/xurl/minimus兼容层）
+
+在`Template/VSPBeamerTemplate/VSPBeamer/vsp-beamer`（子模块）从`f8c9e38`切出`feature/logo-png2pdf`，提交`0173e33`（未推上游）：
+
+- 新增7个矢量/源文件：`shanghaitech-master.pdf`、`ShanghaiTech_Logo.pdf`、`ShanghaiTech_Logo_White.pdf`、`ShanghaiTech_Name.pdf`、`ShanghaiTech_Name_White.pdf`、`nailong-bg.pdf`、`shanghaitech-official.svg`（从Reference上游`origin/main`提取，拍平入我们的`assets/`）。
+- 删除5个：`ShanghaiTech_Logo_RGB.png`、`_RGBA.png`、`ShanghaiTech_Name_RGBA.png`、`nailong-bg.png`、`shanghaitech-master.png`（8K母版，按用户决定删）。
+- 主题`vsp-beamer-theme.sty`：5处素材引用改PDF；`section title`去`series=\bfseries`。跳过`tabularray`/`xurl`/minimus兼容层（与上游净diff仅剩这些+版本字符串+无关定义顺序）。
+- Template侧：dev示例的5处`ShanghaiTech_Logo_RGB.png`→`ShanghaiTech_Logo.pdf`（未提交，工作区）。
+
+**测试**（均xshtu变体，两遍编译）：
+
+- 前后对比：输出**1.19MB→245KB**（-80%），编译**3.8s→1.0s**；上游CHANGELOG称PDF阅读器逐页渲染1.41s→0.07s（约20x）。
+- 正文验证：shtu标题页红框内白色校徽正常渲染；dev全册重编31页无错。
+- 发现：**`section title`去粗体在我方环境为“零可见差异”**（新旧第2页栅格逐像素相同，第2页均使用`NotoSansCJKjp-Black`）——已按上游状态保留，但需知无观感变化。
+- 待确认项：主题`\ProvidesPackage`仍为上游旧版字符串`v0.2.0`（上游已至v0.2.5；Lumos其他类如`beamer-bismuth.cls`不带版本字符串）。
+
