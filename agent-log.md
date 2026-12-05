@@ -616,3 +616,34 @@
 - **异常与处理**：`EE291FTiming`在推送后复核发现其**Lithium**端`dev`回退为父提交`8e4c4e0`、`master`为`0acd3ab`、且tag缺失（而GitLab端已是新提交）——推测为Lithium↔GitLab间的镜像/同步任务与我方推送略有交错。已重新`push origin dev master v1.1`并做20秒延迟复核，保持稳定；疑似外部同步机制，已向用户提示。
 - **最终复核**：8个项目×（`dev`/`master`/tag）× 双远程，全部一致，异常0。
 
+## 2026.12.05 17:03
+
+### VSPBeamer跟进上游v0.3.1并新增两套版式（本地提交，未推送）
+
+**上游变化梳理**：我们对应的基础是v0.2.5（`449d562`），上游已到v0.3.1（`480085a`），中间8个提交。变化分两类：① 既有经典骨架的样式更新；② 新增两套版式骨架。
+
+- 上游组织结构：`beamerthemeVSP.sty`（584行公共层）+ 6个2行薄壳（经典入口，只转发选项）+ `beamerthemepresentation.sty`（300行）+ 3个配色壳 + `beamerthemetutorial-tech.sty`（262行）+ 2个明暗壳。三个骨架层各自定义同一批14个模板，后加载者覆盖。
+- 上游的扩展契约不统一：经典入口走`\DeclareOptionBeamer`，新骨架的两个层**零选项声明**，配色靠外层`\definecolor`/`\def`前置注入（配合层内7处`\providecolor`不覆盖）。
+
+**我们采取的对应结构**（三个平级文档类，两个包装sty）：
+
+| 上游 | 我们 |
+|---|---|
+| `beamerthemeVSP` + 6薄壳 | `vsp-beamer-theme.sty`（选项化，已有） |
+| `beamerthemepresentation` + 3壳 | `fancy-pres.sty`（配色内聚为`blackred`/`bluepink`/`lightred`选项） |
+| `beamerthemetutorial-tech` + 2壳 | `fancy-tech.sty`（明暗内聚为`dark`/`light`选项） |
+| `\usetheme{presentation-bluepink}` | `\documentclass[bluepink]{vsp-fancy-pres}` |
+
+**关键实现决定**：
+- 包装sty内部`\RequirePackage{vsp-beamer-theme}`（不带选项），`sectionpages`由类选项经LaTeX全局选项机制自动到达theme；实测cls→sty→theme两跳均生效。
+- 配色仍在`\providecolor`之前用`\definecolor`注入（机制照搬上游），但对外只暴露选项。
+- `fancy-tech.sty`保留上游变量名`\VSPtechvariant`，仅改由选项`\def`，以便后续diff上游最小。
+- 类文件采用与`vsp-beamer.cls`一致的笔法：显式`\DeclareOption`+`\PassOptionsToPackage`。
+
+**基座迁移的6项**（全部跟进）：提示框与block改柔和浅底标题栏圆角卡片（新增`\tcbuselibrary{skins}`、`vsp@callout`样式、tcolorbox版block模板）；章节页标题恢复`series=\bfseries`；删除`VSPTeal`（下划线、页码框、子项符号、example block改用主题色/`VSPGreen`）；callout色板加深并新增`VSPAmberCallout`（nailong默认）；代码`ndkeyword`改主题色；未覆盖上游对既有PDF的小幅重压。
+
+**新增资产**9个：`shanghaitech-master-white.pdf`与`tech-{dark,light}-{cover,edge,section}.pdf`、`tech-logo-{red,white}.pdf`。
+
+**验证**：经典9组选项矩阵（`red/purple/nailong`×`tutorial/report`、`shtu`、`nosectionpages`）全部0错误；`fancy-pres`三配色与`fancy-tech`两变体全部0错误且渲染正确（黑红/蓝粉/浅红渐变封面、深色/浅色电路封面）；`nosectionpages`在fancy类下同样生效（6页→4页）。
+
+**未做**：Template未加示例文稿（按决定只在README说明用法）；未更新Template子模块指针；未发版、未推送。
